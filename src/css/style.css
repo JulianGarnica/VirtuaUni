@@ -1,0 +1,391 @@
+body { 
+  margin: 0;
+  font-family: "Roboto", sans-serif;
+}
+
+
+#chatHeader {
+  background-image: url("../../public/images/background1.jpg");
+  background-position: center;
+  background-repeat: no-repeat, repeat;
+  color: white;
+  padding: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+
+  text-align: center;
+}
+
+#chatMessages {
+  height: 76%;
+  padding: 10px;
+  overflow-y: scroll;
+  border-bottom: 1px solid #ccc;
+}
+
+#chatInput {
+  padding: 10px;
+  width: 75%;
+  bottom: 3px;
+  border: none;
+  border: 1px solid #031226;
+  position: absolute;
+}
+
+#sendButton {
+  padding: 5px 10px;
+  width: 20%;
+  height: 37px;
+  right: 0;
+  bottom: 3px;
+  position: absolute;
+  background-color: #031226;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+#closeChatBox{
+  padding: 5px 10px;
+  width: 20%;
+  height: 37px;
+  right: 0;
+  position: absolute;
+  background-color: white;
+  color: #031226;
+  border: none;
+  cursor: pointer;
+}
+
+.loading {
+  font-style: italic;
+  color: gray;
+  margin: 10px;
+}
+
+.chatBox {
+  position: fixed;
+  z-index: 2;
+  display: none;
+  bottom: 0;
+  right: 0;
+  width: 500px;
+  height: 100%;
+  border: 1px solid #031226;
+  background-color: #F2F2F2;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.messageBot {
+  background: #00153A;
+  color: #D9D7D0;
+  padding: 10px;
+  border-radius: 10px;
+  margin-left: 1px;
+  left: 4px;
+  position: static;
+  margin-top: 10px;
+  width: 80%;
+  border-bottom-left-radius: 0;
+}
+
+.messageUser {
+  background: #F2BB13;
+  color: #031226;
+  padding: 10px;
+  border-radius: 10px;
+  margin-right: 1px;
+  margin-left: 12%;
+  left: 4px;
+  position: static;
+  margin-top: 10px;
+  width: 80%;
+  border-bottom-right-radius: 0;
+}
+
+.calificaHerramienta{
+  background: #F2BB13;
+  width: 100px;
+  height: 50px;
+  border-radius: 30px;
+  border: 0;
+  right: 0;
+  position: fixed;
+  z-index: 9999;
+  cursor: pointer;
+}
+
+.logoUniversidadJuego{
+  position: fixed;
+  
+  width: 10%;
+  background-color: #D9D7D0;
+  border-radius: 100%;
+}
+
+.mensajeAyudaImagen {
+  margin-top: 10px !important;
+  width: 70% !important;
+
+  margin-top: 10px;
+  background-color: #162644;
+  border: 0 solid #E5E7EB;
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  font-family: ui-sans-serif,system-ui,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+  font-size: 1rem;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.75rem;
+  padding: .75rem 1.65rem;
+  text-align: center;
+  text-decoration: none #000000 solid;
+  text-decoration-thickness: auto;
+  position: relative;
+  transform: rotate(-2deg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.imagenMinuni{
+  position: fixed;
+  right: -30px;
+  bottom: -30px;
+  width: 350px;
+}
+
+.globoDeTextoMinuni {
+  position: fixed;
+  background-color: #ffffff;
+
+  right: 230px;
+  bottom: 160px;
+  --r: 1em;  /* the radius */
+  --t: 1.5em; /* the size of the tail */
+  
+  max-width: 300px;
+  padding: 1em;
+  border-inline: var(--t) solid #0000;
+  border-radius: calc(var(--r) + var(--t))/var(--r);
+  mask: 
+    radial-gradient(100% 100% at var(--_p) 0,#0000 99%,#000 102%) 
+      var(--_p) 100%/var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) padding-box;
+  background: linear-gradient(135deg,#FE6D00,#1384C5) border-box;
+  color: #fff;
+}
+
+.globoDeTextoMinuniChat {
+  position: static;
+  background-color: #ffffff;
+
+  right: 230px;
+  bottom: 160px;
+  --r: 1em;  /* the radius */
+  --t: 1.5em; /* the size of the tail */
+  
+  max-width: 300px;
+  padding: 1em;
+  border-inline: var(--t) solid #0000;
+  border-radius: calc(var(--r) + var(--t))/var(--r);
+  mask: 
+    radial-gradient(100% 100% at var(--_p) 0,#0000 99%,#000 102%) 
+      var(--_p) 100%/var(--t) var(--t) no-repeat,
+    linear-gradient(#000 0 0) padding-box;
+  background: linear-gradient(135deg,#FE6D00,#1384C5) border-box;
+  color: #fff;
+  margin-top: 10px;
+}
+
+.right {
+  --_p: 100%;
+  border-bottom-right-radius: 0 0;
+  place-self: end;
+}
+
+.left {
+  --_p: 0;
+  border-bottom-left-radius: 0 0;
+  place-self: start;
+}
+
+.botonesAyuda {
+  position: fixed;
+  top: 30%;
+  width: 350px;
+}
+
+.btnTp1 {
+  margin-top: 10px;
+  background-color: #162644;
+  border: 0 solid #E5E7EB;
+  box-sizing: border-box;
+  color: #ffffff;
+  display: flex;
+  font-family: ui-sans-serif,system-ui,-apple-system,system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+  font-size: 1rem;
+  font-weight: 700;
+  justify-content: center;
+  line-height: 1.75rem;
+  padding: .75rem 1.65rem;
+  text-align: center;
+  text-decoration: none #000000 solid;
+  text-decoration-thickness: auto;
+  width: 100%;
+  max-width: 460px;
+  position: relative;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.btnTp1:focus {
+  outline: 0;
+}
+
+.btnTp1:after {
+  content: '';
+  position: fixed;
+  border: 1px solid #000000;
+  bottom: 4px;
+  left: 4px;
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+}
+
+.btnTp1:hover:after {
+  bottom: 2px;
+  left: 2px;
+}
+
+@media (min-width: 768px) {
+  .btnTp1 {
+    padding: .75rem 3rem;
+    font-size: 1.25rem;
+  }
+}
+
+.firstView {
+  background: #F2BB13;
+  width: 100%;
+  height: 100%;
+  border-bottom-right-radius: 0;
+  position: fixed;
+  z-index: 99999;
+
+  animation-name: stretch;
+  animation-duration: 1.5s; 
+  animation-timing-function: ease-out; 
+  animation-delay: 0;
+  animation-direction: alternate;
+  
+  animation-fill-mode: none;
+  animation-play-state: running;
+}
+
+.firstViewLoading{
+  background: #F2BB13;
+  width: 100%;
+  height: 100%;
+  border-bottom-right-radius: 0;
+  position: fixed;
+  z-index: 99999;
+
+  animation-name: colorChanges;
+  animation-duration: 3s; 
+  animation-timing-function: ease-out; 
+  animation-delay: 0;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+  animation-fill-mode: none;
+  animation-play-state: running;
+}
+
+
+.firstView .logoUniversidadInicio{
+  margin-top: 10%;
+  width: 35%;
+}
+
+.logoUniversidadInicio2{
+  margin-top: 5%;
+  width: 30%;
+}
+
+.firstView button{
+  margin-top: 1%;
+  width: 30%;
+  height: 60px;
+  background-color: #031226;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.campoTexto{
+  margin-top: 1%;
+  width: 30%;
+  height: 60px;
+  background-color: #031226;
+  color: white;
+  border: none;
+  padding: 10px;
+  font-size: 20px;
+  border-radius: 10px;
+}
+
+.botonIngresar{
+  margin-top: 1%;
+  width: 30%;
+  height: 60px;
+  background-color: #031226;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+@keyframes stretch {
+  0% {
+    transform: scale(.2);
+    background-color: #f2ba1300;
+    border-radius: 100%;
+  }
+  50% {
+    background-color: #F2BB13;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #F2BB13;
+  }
+}
+
+
+@keyframes colorChanges {
+  0% {
+    background-color: #44B0E1;
+  }
+  100% {
+    transform: scale(1);
+    background-color: #F2BB13;
+  }
+}
+
+.loader {
+  margin: auto;
+  width: 50px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 8px solid lightblue;
+  border-right-color: orange;
+  animation: l2 1s infinite linear;
+}
+@keyframes l2 {to{transform: rotate(1turn)}}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<title>My first three.js app</title>
+		<meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0">
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Madimi+One&family=Ojuju:wght@200..800&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Slackside+One&display=swap" rel="stylesheet">
+		<link rel="stylesheet" href="/src/css/style.css">
+
+	</head>
+	<body>
+
+		<div class="firstViewLoading" id="insertDataForm">
+			
+			<div style="text-align: center;">
+				<img src="public/images/logo.png" alt="" class="logoUniversidadInicio2">
+				<h1>Ingresa estos datos para poder continuar:</h1>
+				<input type="text" class="campoTexto" placeholder="Nombre Completo" id="nombre">
+				<br>
+				<input type="text" class="campoTexto" placeholder="Correo Electrónico" id="correo">
+				<br>
+				<button class="botonIngresar" id="insertDataButton">Ingresar</button>
+			</div>
+		</div>
+
+		<div class="firstViewLoading" id="firstViewLoading">
+			
+			<div style="text-align: center;">
+				<img src="public/images/logo.png" alt="" class="logoUniversidadInicio">
+				<h1>¡Está cargando el entorno virtual!</h1>
+				
+				<div class="loader"></div>
+				<p>Espera un momento</p>
+			</div>
+		</div>
+
+		<button class="calificaHerramienta"  id="calificaHerramienta">Califica la herramienta</button>
+
+		<div class="chatBox"  id="chatWindow">
+			<div id="chatHeader">
+				<br>
+				<br>
+				<h2>¡Chatea con Minuni!</h2>
+				<br>
+				<br>
+				<!-- <button id="closeChat" style="float:right; background:none; border:none; color:white; font-size:16px; cursor:pointer;">&times;</button> -->
+			</div>
+			<div id="chatMessages"></div>
+			<input type="text" id="chatInput" placeholder="Ingresa un mensaje">
+			<button id="sendButton">Enviar</button>
+		</div>
+
+		
+		<script type="module" src="/src/main.js"></script>
+		<script type="module" src="/src/chat.js"></script>
+
+	</body>
+</html>
